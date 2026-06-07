@@ -1,0 +1,33 @@
+<!-- Crea un menú desplegable (`<select>`) amb tres opcions de tipus de lletra (ex: Arial, Courier New, Times New Roman). Quan l'usuari seleccioni una opció, tot el text d'un div de mostra ha de canviar a la font escollida.-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>13</title>
+</head>
+<body>
+    <div id="text" style="font-size: 16px; font-family: Arial;">
+        <p>Aquest és un text de mostra.</p>
+    </div>
+
+    <select id="fontSelect" onchange="changeFont()">
+        <option value="Arial">Arial</option>
+        <option value="'Courier New', Courier, monospace">Courier New</option>
+        <option value="'Times New Roman', Times, serif">Times New Roman</option>
+    </select>
+
+    <script>
+        function changeFont() {
+            const select = document.getElementById('fontSelect');
+            const selectedFont = select.value;
+            const textDiv = document.getElementById('text');
+            textDiv.style.fontFamily = selectedFont;}
+    </script>
+</body>
+</html>
+
+<!-- he creado el div y dentro del div he puesto un párrafo, he creado el select con las opciones de fuente, en cada opción he puesto en el value el nombre de la fuente, y cada vez que se cambia la opción,
+  se llama a la función changeFont(), y lo que hace es crea una constante llamada select que coge el elemento con el id fontSelect que es el select, luego define otra constante llamada selectedFont que coge el valor 
+  dentro de el select osea el value, luego defino otra constante llamada textDiv que coge el elemento con el id text que es el div, y al final canvia el estilo del div por la font family seleccionada en select -->

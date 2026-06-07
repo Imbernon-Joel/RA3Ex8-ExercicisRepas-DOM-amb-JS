@@ -1,0 +1,42 @@
+<!--Crea dos inputs numèrics (Files i Columnes) i un botó. Al fer clic, s'ha de generar una taula HTML (`<table>`) amb el número de files i columnes indicat per l'usuari. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Taula</title>
+</head>
+<body>
+    <input id="files" type="number" placeholder="Files">
+    <input id="columnes" type="number" placeholder="Columnes">
+    <button onclick="Tabla()">Generar</button>
+
+    <div id="resultat"></div>
+
+    <script>
+        function Tabla() {
+            const files = document.getElementById("files").value;
+            const columnes = document.getElementById("columnes").value;
+            
+            let taula = "<table border='1'>";
+            
+            for (let i = 1; i <= files; i++) {
+                taula += "<tr>";
+                for (let j = 1; j <= columnes; j++) {
+                    taula += `<td>${i},${j}</td>`;
+                }
+                taula += "</tr>";
+            }
+            
+            taula += "</table>";
+            document.getElementById("resultat").innerHTML = taula;
+        }
+    </script>
+</body>
+</html>
+
+<!-- he creado dos inputs de tipo number y un botón para generar la tabla que llama a la función Tabla(), lo primero que hace la funcion es coger los valores de los inputs, luego creo una variable taula
+ a la que le pongo el texto de: <table border='1'>, luego creo un for el cual da el numero de vueltas de las filas que he puesto en el input id=files y va sumando el texto : <tr>, detras de lo que puse antes
+    osea quedaria algo asi: <table border='1'><tr>, y antes de salir del for entra en otro for que es para crear las columnas y hace lo mismo de antes como el otro for pero en vez de coger el numero de files pues coge
+        el numero de columnes del input id=columnes, quedaria algo asi: <table border='1'><tr><td>1,1</td>, y luego cuando ya acaba el primer for pasa a poner el cierre de la las filas: </tr>, y despues el cierre de 
+            la tabla: </table> y por ultimo la agrega al html con un innerHTML = taula  en el div con id=resultat.-->

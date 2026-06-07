@@ -15,7 +15,7 @@
             const btn = document.getElementById('btn');
             
             //Mirar si l'element conté un classe segons el nom d'aquesta:
-            let hasDarkClass = document.getElementById('btn').classList.contains('dark'); //Variable Booleana!
+            let hasDarkClass = document.body.classList.contains('dark'); //Variable Booleana!
 
             //Canviem el text del butó en funció del mode.
             if(hasDarkClass){
@@ -28,3 +28,7 @@
     </script>
 </body>
 </html>
+
+<!-- tenemos un  <style> .dark { background: black; color: white; } </style> que define el estilo para el modo oscuro, tambien tenemos un boton que llama a la funcion toggleMode(), y lo que hace primero es
+ al body añadirle la etiqueta 'dark' o quitarla depende de si ya la tiene o no , luego define una constante btn que coge los elementos con id="btn", luego define una variable booleana hasDarkClass 
+  que coge el body y verifica si tienen la clase 'dark' por ultimo hay un if que si hasDarkClass es true, el boton muestra "Mode Clar" y si es false, muestra "Mode Fosc" -->

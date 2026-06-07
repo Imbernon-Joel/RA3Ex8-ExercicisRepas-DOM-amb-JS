@@ -1,0 +1,26 @@
+<!-- Posa un `textarea` i un petit text a sota que digui: *"Caràcters: 0"*. A mesura que l'usuari escrigui dins del camp de text, el número s'ha d'actualitzar en temps real.-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input id="1" oninput="actualizar()">
+    <p id="2">Caràcters: 0</p>
+
+    <script>
+        function actualizar(){
+            let input = document.getElementById("1");
+            let longitud = input.value.length;
+            let p = document.getElementById("2");
+            p.innerText = `Caràcters: ${longitud}`;
+        }
+    </script>
+</body>
+</html>
+
+<!-- He creado el input y el parrafo con un id cada uno, en el input he hecho que llame a la funcion actualizar, cuando la funcion es llamada, primero detecta el input con una variable y luego crea otra variable
+ para la longitud con la longitud de el valor dentro del input y por terminar detecta el parrafo con la variable p y le cambia el texto con un innerText por el valor de la variable longitud-->

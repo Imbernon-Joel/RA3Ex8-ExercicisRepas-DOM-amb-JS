@@ -1,0 +1,28 @@
+Dissenya un paràgraf i dos botons: un amb el símbol **"+"** i l'altre amb el **"-"**. Al prémer el botó "+", la mida de la font del paràgraf ha d'augmentar 2px, i al prémer el "-", ha de disminuir.
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12</title>
+</head>
+<body>
+    <p id="text" style="font-size: 16px;">Hola caracola.</p>
+    <button onclick="actualitzar(2)">+</button>
+    <button onclick="actualitzar(-2)">-</button>
+
+    <script>
+        function actualitzar(n) {
+            const p = document.getElementById('text'); 
+            p.style.fontSize = `${parseInt(p.style.fontSize) + n}px`;
+        }
+    </script>       
+</body>
+</html>
+
+<!-- He creado el parrafo y los botones, a los botones les he asignado un dentro de los corchetes de la funcion a la que llaman que es actualizar, la funcion lo que hace es guara en una constante 
+ el parrafo que quiero cambiarle el tamaño y luego le asigno el valor que tiene que tener el tamñano de las letras en p.style.fontSize, el valor que tiene que medir las letras del parrafo es el tamaño
+ que habia antes mas el 2 o el -2 depende del boton clicado-->

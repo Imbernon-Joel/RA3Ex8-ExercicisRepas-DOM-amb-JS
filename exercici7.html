@@ -15,11 +15,15 @@
             let imgElement = document.getElementById('foto'); 
             let imgSrc = imgElement.src;
             if(imgSrc == imgSrc1){
-                let imgSrc = imgElement.src = imgSrc2;
+                imgElement.src = imgSrc2;
             }else{
-                let imgSrc = imgElement.src = imgSrc1;
+                imgElement.src = imgSrc1;
             }
         }
     </script>
 </body>
 </html>
+
+<!-- hay una imagen y un boton, al clicar el boton se activa la funcion canviar(), despues hay dos imagenes guardadas en una constante cada una imgSrc1 y imgSrc2 primero detecta la imagen con el id=foto y lo 
+ guarda en imgElement y tambien guarda el src de las fotos detectadas en imgSrc, luego con un if compara imgSrc con imgSrc1 si son iguales pues a imgElement.src que es el texto que hay dentro de la imagen en concreto el src
+ pues se cambia por imgSrc2 y si es else pues lo mismo pero se cambia por imgSrc1 -->

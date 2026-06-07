@@ -1,0 +1,61 @@
+<!--Dissenya tres cercles verticals que representin un semàfor (vermell, groc, verd, tots inicialment apagats/grisos). Crea un botó "Canviar" que, en prémer-lo, vagi encenent els colors en l'ordre correcte cada vegada.-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .circulo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: gray;
+        }
+        .rojo.activo {
+            background-color: red;
+        }
+        .amarillo.activo {
+            background-color: yellow;
+        }
+        .verde.activo {
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="circulo rojo" id="1"></div>
+    <div class="circulo amarillo" id="2"></div>
+    <div class="circulo verde" id="3"></div>
+    
+    <button onclick="canviar()">Canviar</button>
+
+    <script>
+        let contador = 0;
+        function canviar() {
+            if (contador == 0) {
+                document.getElementById("1").classList.add("activo");
+                document.getElementById("2").classList.remove("activo");
+                document.getElementById("3").classList.remove("activo");
+                contador = 1;
+            } else if (contador == 1) {
+                document.getElementById("1").classList.remove("activo");
+                document.getElementById("2").classList.add("activo");
+                document.getElementById("3").classList.remove("activo");
+                contador = 2;
+            } else if (contador == 2) {
+                document.getElementById("1").classList.remove("activo");
+                document.getElementById("2").classList.remove("activo");
+                document.getElementById("3").classList.add("activo");
+                contador = 0;
+            }
+        }
+    </script>
+</body>
+</html>
+
+<!-- he creado 3 divs y un boton, los 3 divs les he dado forma de circulo y color gris, aparte he hecho 3 clases para los colores activos, cuando clico al boton se llama a la funcion canviar, y lo que hace es comparar
+ con if si la variable contador tiene el valor 0, 1 o 2 si tiene el 0 se añade la clase activo al primer div, y a los otros se les quita, y se le asigo el 1 al contador para la siguiente vez que se clique pues que el if
+ que lo compara con un 1 se active y en vez de añadirle la clase al primer div se le añada al segundo y a los otros se les quite y se le asigna el 2 para la siguiente vez que se clique y asi todo el rato-->

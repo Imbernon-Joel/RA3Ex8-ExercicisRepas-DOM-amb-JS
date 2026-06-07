@@ -1,0 +1,29 @@
+<!--Crea una llista amb 5 elements ja escrits. Al costat de cada element de la llista, afegeix un botó que digui "Eliminar". Quan es premi el botó, l'element corresponent de la llista ha de desaparèixer del DOM. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="lista">
+        <li>li 1 <button onclick="eliminar(this)">Eliminar</button></li>
+        <li>li 2 <button onclick="eliminar(this)">Eliminar</button></li>
+        <li>li 3 <button onclick="eliminar(this)">Eliminar</button></li>
+        <li>li 4 <button onclick="eliminar(this)">Eliminar</button></li>
+        <li>li 5 <button onclick="eliminar(this)">Eliminar</button></li>
+    </ul>
+
+    <script>
+        function eliminar(elboton) {
+            const cosaparaeliminar = elboton.parentElement;
+            cosaparaeliminar.remove();
+        }
+    </script>
+</body>
+</html>
+
+<!-- creo la lista desordenada con ul y li, en cada li pongo un botón y entre los parentesis de la funcion en cada boton pongo this, el this es una palabra reservada en JavaScript y sirve para 
+ decir el elemento que se a utilizado para accionar la función, luego en la funcion defino una constante llamada cosaparaeliminar que guarda el elemento padre del botón osea el li, y despues elimino el elemento -->

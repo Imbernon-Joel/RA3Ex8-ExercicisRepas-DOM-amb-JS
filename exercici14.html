@@ -1,0 +1,41 @@
+<!--  Crea un quadrat (`<div>`) de 200x200px amb un color de fons. Utilitza esdeveniments de JavaScript (`mouseenter` i `mouseleave`) per fer que el color canviï quan el ratolí passi per sobre i torni al color original 
+    quan en surti. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14</title>
+    <style>
+
+        .caja {
+            width: 200px;
+            height: 200px;
+            background-color: blue;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="caja"></div>
+
+    <script>
+        const caja = document.querySelector('.caja');
+
+        caja.addEventListener('mouseenter', () => {
+            caja.style.backgroundColor = 'red';
+        });
+
+        caja.addEventListener('mouseleave', () => {
+            caja.style.backgroundColor = 'blue';
+        });
+
+        
+    </script>
+</body>
+</html>
+
+
+<!-- He creado la caja con el div y le he dado el tamaño y el color con css, luego en js he definido una constante llamada caja para que seleccione el elemento, he puesto un addEventListener 
+ para cada evento el de mouseenter y el de mouseleave y a los dos les he puesto que cuando detecten que pasa pues se ponga un color o otro en este caso si entra el mouse se pone rojo y si sale se pone azul -->

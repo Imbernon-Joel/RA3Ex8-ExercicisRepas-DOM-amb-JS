@@ -1,0 +1,26 @@
+<!-- Crea un input de text i un botó que digui "Copiar". Quan es premi el botó, el contingut de l'input s'ha de copiar dins d'un element `<span>` o un altre paràgraf situat al costat.-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input id="text" type="text" placeholder="Introdueix text">
+    <button onclick="copiar()">Copiar</button>
+    <span id="resultat"></span>
+
+    <script>
+        function copiar() {
+            const input = document.getElementById("text").value;
+            const span = document.getElementById("resultat");
+            span.innerHTML = input;
+        }
+    </script>
+</body>
+</html>
+
+<!-- creo el input de texto y el boton que llama a la funcion copiar, y pongo un span vacio abajo,  cuando llamo a la funcion copiar, el contenido del input se guarda en una constante llamada input, y en otra constante
+  guardo el span con id="resultat" y al final solo pongo el valor del input en un innerHTML al span y ya-->
